@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StokPro — Toner & Drum Envanter Takip Sistemi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     LOGIN EKRANI
+═══════════════════════════════════════════════ -->
+<div id="loginScreen">
+  <div class="login-bg-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <!-- Sol panel -->
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="brand-icon">🖨</div>
+      <span class="brand-name">StokPro</span>
+    </div>
+    <div class="login-headline">Toner & Drum<br>stoğunu <span>yönet.</span></div>
+    <p class="login-sub">
+      HP, Brother, Samsung, Kyocera toner ve drum uyumluluklarını tek panelde takip edin.
+      Kritik stok uyarıları ve detaylı raporlama ile sıfır stok sürprizine son.
+    </p>
+    <div class="feature-pills">
+      <div class="pill">🖨 Yazıcı Uyumluluk Listesi</div>
+      <div class="pill">🔔 Kritik Stok Uyarıları</div>
+      <div class="pill">📁 CSV Dışa Aktarma</div>
+      <div class="pill">🔍 Yazıcı / Kod Arama</div>
+      <div class="pill">📈 Marka Bazlı Analiz</div>
+    </div>
+  </div>
+
+  <!-- Sağ panel — Form -->
+  <div class="login-right">
+    <div class="login-form-title">Tekrar hoş geldiniz 👋</div>
+    <p class="login-form-sub">Devam etmek için giriş yapın</p>
+
+    <div id="loginError" class="login-error">❌ E-posta veya şifre hatalı.</div>
+
+    <div class="form-field">
+      <label>E-posta Adresi</label>
+      <div class="input-wrap">
+        <span class="input-icon">✉️</span>
+        <input type="email" class="login-input" id="loginEmail"
+               placeholder="efe@stokpro.com" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label>Şifre</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔒</span>
+        <input type="password" class="login-input" id="loginPass"
+               placeholder="••••••••" autocomplete="current-password">
+        <button class="show-pass-btn" onclick="togglePass()" id="showPassBtn" title="Şifreyi göster">👁</button>
+      </div>
+    </div>
+
+    <div class="remember-row">
+      <label class="remember-label">
+        <input type="checkbox" id="rememberMe"> Beni hatırla
+      </label>
+      <a href="#" class="forgot-link">Şifremi unuttum</a>
+    </div>
+
+    <button class="login-btn" onclick="doLogin()" id="loginBtn">
+      <span id="loginBtnText">Giriş Yap →</span>
+      <div class="btn-loader" id="loginLoader"></div>
+    </button>
+
+    <div class="demo-hint">
+      Demo hesap: <strong>efe@stokpro.com</strong> &nbsp;/&nbsp; <strong>1234</strong><br>
+      <span style="font-size:11px;opacity:0.7">veya herhangi bir e-posta + şifre ile giriş yapabilirsiniz</span>
+    </div>
+  </div>
+</div><!-- /loginScreen -->
+
+
+<!-- ═══════════════════════════════════════════════
+     DASHBOARD
+═══════════════════════════════════════════════ -->
+<div id="dashboardScreen">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-badge">
+        <div class="logo-icon">🖨</div>
+        <span class="logo-text">StokPro</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section">
+        <div class="nav-label">Ana Menü</div>
+        <div class="nav-item active"><span class="nav-icon">🏠</span> Gösterge Paneli</div>
+        <div class="nav-item"><span class="nav-icon">🖨</span> Toner / Drum</div>
+        <div class="nav-item"><span class="nav-icon">📊</span> Stok Hareketleri</div>
+        <div class="nav-item"><span class="nav-icon">🔔</span> Uyarılar <span class="badge-count" id="sidebarAlertBadge">0</span></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Yönetim</div>
+        <div class="nav-item"><span class="nav-icon">🏭</span> Tedarikçiler</div>
+        <div class="nav-item"><span class="nav-icon">🏬</span> Depolar</div>
+        <div class="nav-item"><span class="nav-icon">📋</span> Siparişler</div>
+        <div class="nav-item"><span class="nav-icon">📈</span> Raporlar</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Sistem</div>
+        <div class="nav-item"><span class="nav-icon">⚙️</span> Ayarlar</div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="avatar">EY</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">Efe Yıldırım</div>
+          <div class="user-role">Depo Müdürü</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Çıkış Yap">🚪</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="page-title">Toner & Drum Envanteri</div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Kod, model veya yazıcı ara... (örn: CF217A, HP MFP M130)">
+      </div>
+      <button class="btn btn-ghost" onclick="exportData()">⬇ CSV Aktar</button>
+      <button class="btn btn-primary" onclick="openModal()">+ Ürün Ekle</button>
+    </header>
+
+    <div class="content">
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card pink">
+          <div class="kpi-header">
+            <span class="kpi-label">Toplam Kalem</span>
+            <div class="kpi-icon pink">📦</div>
+          </div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-change up">Toner + Drum</div>
+        </div>
+        <div class="kpi-card cyan">
+          <div class="kpi-header">
+            <span class="kpi-label">Stok Değeri</span>
+            <div class="kpi-icon cyan">💰</div>
+          </div>
+          <div class="kpi-value" id="kpiValue">₺0</div>
+          <div class="kpi-change up">Toplam envanter</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-header">
+            <span class="kpi-label">Kritik / Tükendi</span>
+            <div class="kpi-icon green">⚠️</div>
+          </div>
+          <div class="kpi-value" id="kpiLow">0</div>
+          <div class="kpi-change down">Acil sipariş gerekli</div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-header">
+            <span class="kpi-label">Toner / Drum</span>
+            <div class="kpi-icon orange">🖨</div>
+          </div>
+          <div class="kpi-value" id="kpiMove">0/0</div>
+          <div class="kpi-change up">Kalem dağılımı</div>
+        </div>
+      </div>
+
+      <!-- TABLE + SIDE -->
+      <div class="grid-2">
+
+        <!-- TABLO -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Toner & Drum Stok Listesi</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <!-- Durum filtresi -->
+              <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterTable('all',this)">Tümü</button>
+                <button class="filter-tab" onclick="filterTable('ok',this)">Normal</button>
+                <button class="filter-tab" onclick="filterTable('low',this)">Kritik</button>
+                <button class="filter-tab" onclick="filterTable('out',this)">Tükendi</button>
+              </div>
+              <!-- Tür filtresi -->
+              <div class="filter-tabs">
+                <button class="type-tab filter-tab active" onclick="filterType('all',this)">Hepsi</button>
+                <button class="type-tab filter-tab" onclick="filterType('Toner',this)">🖤 Toner</button>
+                <button class="type-tab filter-tab" onclick="filterType('Drum',this)">⭕ Drum</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ürün / Kod</th>
+                  <th>Tür</th>
+                  <th>Uyumlu Yazıcılar</th>
+                  <th>Stok</th>
+                  <th>Durum</th>
+                  <th>Değer</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="productTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SAĞ KOLON -->
+        <div class="side-col">
+
+          <!-- DONUT — marka dağılımı -->
+          <div class="card" style="padding:20px 22px">
+            <div class="card-title" style="margin-bottom:16px">Marka Dağılımı</div>
+            <div class="donut-chart">
+              <svg viewBox="0 0 120 120" width="120" height="120">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#1E2235" stroke-width="14"/>
+                <!-- HP -->
+                <circle class="donut-seg" cx="60" cy="60" r="48" fill="none"
+                  stroke="url(#gHP)" stroke-width="14"
+                  stroke-dasharray="150 302" stroke-dashoffset="0"
+                  stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                <!-- Brother -->
+                <circle class="donut-seg" cx="60" cy="60" r="48" fill="none"
+                  stroke="#FF6B35" stroke-width="14"
+                  stroke-dasharray="75 302" stroke-dashoffset="-150"
+                  stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                <!-- Samsung -->
+                <circle class="donut-seg" cx="60" cy="60" r="48" fill="none"
+                  stroke="url(#gSam)" stroke-width="14"
+                  stroke-dasharray="50 302" stroke-dashoffset="-225"
+                  stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                <!-- Kyocera -->
+                <circle class="donut-seg" cx="60" cy="60" r="48" fill="none"
+                  stroke="#00E676" stroke-width="14"
+                  stroke-dasharray="27 302" stroke-dashoffset="-275"
+                  stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                <defs>
+                  <linearGradient id="gHP" x1="0%" y1="0%" x2="100%">
+                    <stop offset="0%" stop-color="#FF3CAC"/>
+                    <stop offset="100%" stop-color="#784BA0"/>
+                  </linearGradient>
+                  <linearGradient id="gSam" x1="0%" y1="0%" x2="100%">
+                    <stop offset="0%" stop-color="#00D4FF"/>
+                    <stop offset="100%" stop-color="#2B86C5"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="donut-center">
+                <div class="donut-num" id="donutTotal" style="color:var(--pink)">0</div>
+                <div class="donut-sub">kalem</div>
+              </div>
+            </div>
+            <div>
+              <div class="legend-row">
+                <div class="legend-label"><div class="legend-dot" style="background:var(--pink)"></div>HP</div>
+                <div class="legend-val" id="legendHP" style="color:var(--pink)">0</div>
+              </div>
+              <div class="legend-row">
+                <div class="legend-label"><div class="legend-dot" style="background:var(--orange)"></div>Brother</div>
+                <div class="legend-val" id="legendBrother" style="color:var(--orange)">0</div>
+              </div>
+              <div class="legend-row">
+                <div class="legend-label"><div class="legend-dot" style="background:var(--cyan)"></div>Samsung</div>
+                <div class="legend-val" id="legendSamsung" style="color:var(--cyan)">0</div>
+              </div>
+              <div class="legend-row">
+                <div class="legend-label"><div class="legend-dot" style="background:var(--green)"></div>Kyocera</div>
+                <div class="legend-val" id="legendKyocera" style="color:var(--green)">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UYARILAR -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🔔 Stok Uyarıları</span>
+              <span class="tag tag-pink" id="alertBadge">0 aktif</span>
+            </div>
+            <div id="alertList"></div>
+          </div>
+
+        </div><!-- /side-col -->
+      </div><!-- /grid-2 -->
+
+      <!-- MINI CHARTS -->
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header" style="border-bottom:none;padding-bottom:8px">
+            <span class="card-title">Haftalık Giriş</span>
+            <span style="font-size:20px;font-family:'Syne',sans-serif;font-weight:700;color:var(--green)">+61</span>
+          </div>
+          <div class="mini-bars" id="bars1"></div>
+          <div style="padding:10px 22px;font-size:11px;color:var(--muted)">Son 7 gün — adet</div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="border-bottom:none;padding-bottom:8px">
+            <span class="card-title">Haftalık Çıkış</span>
+            <span style="font-size:20px;font-family:'Syne',sans-serif;font-weight:700;color:var(--orange)">-45</span>
+          </div>
+          <div class="mini-bars" id="bars2"></div>
+          <div style="padding:10px 22px;font-size:11px;color:var(--muted)">Son 7 gün — adet</div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="border-bottom:none;padding-bottom:8px">
+            <span class="card-title">Net Değişim</span>
+            <span style="font-size:20px;font-family:'Syne',sans-serif;font-weight:700;color:var(--cyan)">+16</span>
+          </div>
+          <div class="mini-bars" id="bars3"></div>
+          <div style="padding:10px 22px;font-size:11px;color:var(--muted)">Son 7 gün — adet</div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /dashboardScreen -->
+
+
+<!-- ═══════════════════════════════════════════════
+     ÜRÜN EKLE / DÜZENLE MODALİ
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">✨ Yeni Ürün Ekle</div>
+    <input type="hidden" id="editId">
+    <div class="form-grid">
+
+      <div class="form-group full">
+        <label>ÜRÜN ADI</label>
+        <input type="text" class="form-input" id="fName" placeholder="Örn: CF217A Toner">
+      </div>
+
+      <div class="form-group">
+        <label>ÜRÜN KODU</label>
+        <input type="text" class="form-input" id="fCode" placeholder="Örn: CF217A">
+      </div>
+
+      <div class="form-group">
+        <label>TÜR</label>
+        <select class="form-select" id="fType">
+          <option value="Toner">🖤 Toner</option>
+          <option value="Drum">⭕ Drum</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>MARKA</label>
+        <select class="form-select" id="fMarka">
+          <option value="HP">HP</option>
+          <option value="Brother">Brother</option>
+          <option value="Samsung">Samsung</option>
+          <option value="Kyocera">Kyocera</option>
+          <option value="Canon">Canon</option>
+          <option value="Epson">Epson</option>
+          <option value="Xerox">Xerox</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>STOK MİKTARI</label>
+        <input type="number" class="form-input" id="fQty" placeholder="0" min="0">
+      </div>
+
+      <div class="form-group">
+        <label>BİRİM FİYATI (₺)</label>
+        <input type="number" class="form-input" id="fPrice" placeholder="0.00" min="0">
+      </div>
+
+      <div class="form-group">
+        <label>KRİTİK SEVİYE (adet)</label>
+        <input type="number" class="form-input" id="fMin" placeholder="5" min="1">
+      </div>
+
+      <div class="form-group">
+        <label>NOT (sayfa adedi vb.)</label>
+        <input type="text" class="form-input" id="fNotes" placeholder="Örn: Siyah toner, ~1600 sayfa">
+      </div>
+
+      <div class="form-group full">
+        <label>UYUMLU YAZICI MODELLERİ (her satıra bir model)</label>
+        <textarea class="form-textarea" id="fPrinters" rows="4"
+          placeholder="HP LaserJet Pro M102a&#10;HP MFP M130fn&#10;HP MFP M130nw"></textarea>
+      </div>
+
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">İptal</button>
+      <button class="btn btn-primary" onclick="saveProduct()">💾 Kaydet</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     DETAY MODALİ
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="detailOverlay" onclick="closeDetailOnBg(event)">
+  <div class="modal">
+    <div class="modal-title" id="detailTitle"></div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+
+<!-- TOAST BİLDİRİMİ -->
+<div class="toast" id="toast">
+  <div class="toast-dot" id="toastDot" style="background:var(--green)"></div>
+  <span id="toastMsg">İşlem başarılı</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
